@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هویت — کالبدشکافی سفسطه‌های هویتی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0804;
+    --paper: #f5f0e8;
+    --gold: #c8972a;
+    --gold-light: #e8c96a;
+    --red: #8b1a1a;
+    --smoke: #d4cec4;
+    --mid: #7a7060;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Vazirmatn', serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ——— NOISE TEXTURE ——— */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* ——— HERO ——— */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 6rem 8vw 4rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .hero::after {
+    content: 'هویت';
+    position: absolute;
+    left: -2vw;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 38vw;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(200,151,42,0.12);
+    pointer-events: none;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    user-select: none;
+  }
+
+  .hero-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-size: clamp(2.4rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.15;
+    text-align: right;
+    max-width: 700px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--gold);
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.9;
+    max-width: 520px;
+    text-align: right;
+    color: var(--smoke);
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--mid);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+
+  .hero-scroll span { display: block; width: 1px; height: 50px; background: var(--gold); animation: lineGrow 2s 1.5s infinite; }
+
+  /* ——— NAV ——— */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 6vw;
+    mix-blend-mode: difference;
+  }
+
+  .nav-logo {
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: var(--paper);
+    letter-spacing: 0.1em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; }
+
+  /* ——— SECTION WRAPPER ——— */
+  section {
+    padding: 7rem 8vw;
+  }
+
+  .section-num {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+
+  .section-intro {
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--mid);
+    max-width: 640px;
+    margin-bottom: 4rem;
+    font-weight: 300;
+  }
+
+  /* ——— FALLACY CARDS ——— */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5px;
+    background: var(--ink);
+    border: 1.5px solid var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  .card {
+    background: var(--paper);
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .card:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .card:hover .card-name { color: var(--gold); }
+  .card:hover .card-label { border-color: var(--gold); color: var(--gold-light); }
+  .card:hover .card-claim, .card:hover .card-critique { color: var(--smoke); }
+  .card:hover .divider { background: rgba(200,151,42,0.3); }
+
+  .card-label {
+    display: inline-block;
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    font-weight: 700;
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    transition: all 0.3s;
+  }
+
+  .card-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+    transition: color 0.3s;
+  }
+
+  .card-en {
+    font-size: 0.72rem;
+    color: var(--mid);
+    font-weight: 400;
+    margin-bottom: 1.2rem;
+    direction: ltr;
+    text-align: left;
+  }
+
+  .card:hover .card-en { color: rgba(200,151,42,0.6); }
+
+  .divider {
+    height: 1px;
+    background: var(--smoke);
+    margin: 1.2rem 0;
+    transition: background 0.3s;
+  }
+
+  .card-claim-tag {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--red);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .card:hover .card-claim-tag { color: #e07070; }
+
+  .card-claim {
+    font-size: 0.88rem;
+    line-height: 1.85;
+    color: #3a3228;
+    margin-bottom: 1.2rem;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+
+  .card-critique-tag {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #1a6b2a;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .card:hover .card-critique-tag { color: #6ecf7e; }
+
+  .card-critique {
+    font-size: 0.88rem;
+    line-height: 1.85;
+    color: #3a3228;
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+
+  /* ——— STRATEGIC SECTION ——— */
+  .strategy-section {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .strategy-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .strategy-item {
+    border-right: 2px solid var(--gold);
+    padding-right: 1.5rem;
+  }
+
+  .strategy-item h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: var(--gold);
+  }
+
+  .strategy-item p {
+    font-size: 0.88rem;
+    line-height: 1.9;
+    color: var(--smoke);
+    font-weight: 300;
+  }
+
+  /* ——— PHILOSOPHY SECTION ——— */
+  .philosophy-section {
+    background: #f0ebe0;
+  }
+
+  .philosopher-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  @media (max-width: 768px) { .philosopher-block { grid-template-columns: 1fr; } }
+
+  .phil-item {
+    border-top: 1.5px solid var(--ink);
+    padding-top: 1.5rem;
+  }
+
+  .phil-concept {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.7rem;
+    display: block;
+  }
+
+  .phil-en {
+    font-size: 0.75rem;
+    color: var(--mid);
+    direction: ltr;
+    text-align: left;
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+
+  .phil-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .phil-text {
+    font-size: 0.9rem;
+    line-height: 2;
+    color: #4a4438;
+    font-weight: 300;
+  }
+
+  /* ——— GLOSSARY ——— */
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--smoke);
+    border: 1px solid var(--smoke);
+    margin-top: 3rem;
+  }
+
+  .gloss-item {
+    background: var(--paper);
+    padding: 1.5rem 1.8rem;
+    transition: background 0.3s;
+  }
+
+  .gloss-item:hover { background: var(--gold-light); }
+
+  .gloss-fa {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .gloss-en {
+    font-size: 0.72rem;
+    color: var(--mid);
+    direction: ltr;
+    text-align: left;
+    margin-bottom: 0.8rem;
+    font-style: italic;
+  }
+
+  .gloss-def {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: #4a4438;
+    font-weight: 300;
+  }
+
+  /* ——— QUOTES ——— */
+  .quotes-section {
+    background: var(--red);
+    color: var(--paper);
+    padding: 6rem 8vw;
+  }
+
+  .quotes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .quote-block blockquote {
+    font-size: 1.05rem;
+    line-height: 2;
+    font-weight: 300;
+    font-style: italic;
+    position: relative;
+    padding-right: 2rem;
+  }
+
+  .quote-block blockquote::before {
+    content: '«';
+    position: absolute;
+    right: -0.2rem;
+    top: -0.2rem;
+    font-size: 3rem;
+    color: rgba(255,255,255,0.2);
+    font-style: normal;
+    line-height: 1;
+  }
+
+  .quote-block cite {
+    display: block;
+    margin-top: 1.2rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--gold-light);
+    font-style: normal;
+  }
+
+  /* ——— MANIFESTO FINALE ——— */
+  .manifesto-finale {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 8vw;
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .manifesto-finale::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 30% 50%, rgba(200,151,42,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .manifesto-text {
+    max-width: 740px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .manifesto-text h2 {
+    font-size: clamp(1.8rem, 4vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.4;
+    margin-bottom: 2.5rem;
+  }
+
+  .manifesto-text h2 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .manifesto-text p {
+    font-size: 1rem;
+    line-height: 2.2;
+    color: var(--smoke);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .final-statement {
+    margin-top: 3rem;
+    padding: 2.5rem;
+    border: 1px solid var(--gold);
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.8;
+    color: var(--gold-light);
+    text-align: center;
+  }
+
+  /* ——— ANIMATIONS ——— */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes lineGrow {
+    0%, 100% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ——— SEPARATOR ——— */
+  .sep {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 1.5rem 0;
+  }
+
+  /* ——— FOOTER ——— */
+  footer {
+    padding: 2.5rem 8vw;
+    background: #080604;
+    color: var(--mid);
+    font-size: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer span { letter-spacing: 0.1em; }
+
+  /* ——— RESPONSIVE ——— */
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    section { padding: 4rem 6vw; }
+    .hero { padding: 4rem 6vw; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">هویت</span>
+  <ul class="nav-links">
+    <li><a href="#fallacies">مغالطات</a></li>
+    <li><a href="#strategy">استراتژی</a></li>
+    <li><a href="#philosophy">فلسفه</a></li>
+    <li><a href="#glossary">واژگان</a></li>
+    <li><a href="#finale">مانیفست</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <span class="hero-label">دایره‌المعارف نقد رسانه‌ای</span>
+  <h1 class="hero-title">کالبدشکافی <em>سفسطه‌های</em> تحریف هویت ایرانی</h1>
+  <p class="hero-sub">تحلیل ساختاری مغالطات رسانه‌ای دین‌هراس؛ از تاریخ تا فلسفه. این سند با رویکردی آکادمیک، پیوند ناگسستنی اسلام با تمدن ایرانی را تبیین می‌کند.</p>
+  <div class="hero-scroll">پایین<span></span></div>
+</header>
+
+<!-- SECTION 1: FALLACIES -->
+<section id="fallacies">
+  <span class="section-num reveal">۰۱ — مغالطات تاریخی</span>
+  <h2 class="section-title reveal">پارادایم گسست:<br>تحریف مبدأ و هویت‌زدایی</h2>
+  <div class="sep reveal"></div>
+  <p class="section-intro reveal">جریان‌های رسانه‌ای دین‌هراس با سه پارادایم اصلی، تلاش می‌کنند اسلام را از پیکره تاریخ ایران جدا کنند. هر کارت را لمس کنید.</p>
+
+  <div class="cards-grid">
+
+    <!-- RUPTURE PARADIGM -->
+    <div class="card reveal">
+      <span class="card-label">گسست تاریخی</span>
+      <div class="card-name">اسلام زوری</div>
+      <div class="card-en">The Sword Fallacy</div>
+      <div class="divider"></div>
+      <span class="card-claim-tag">ادعا</span>
+      <p class="card-claim">ایرانیان صرفاً با زور شمشیر و از سر ترس مسلمان شدند؛ اسلام یک تحمیل بیگانه بر هویت ایرانی است.</p>
+      <span class="card-critique-tag">نقد آکادمیک</span>
+      <p class="card-critique">تاریخ‌نگاری علمی (نظیر آثار ریچارد بولیت) ثابت می‌کند اسلام‌آوری ایرانیان فرآیندی تدریجی بیش از سه قرن بود؛ یک «انتخاب تمدنی» برای رهایی از نظام طبقاتی و تبعیض‌های شدید ساسانی.</p>
+    </div>
+
+    <div class="card reveal">
+      <span class="card-label">گسست تاریخی</span>
+      <div class="card-name">دو قرن سکوت</div>
+      <div class="card-en">The Silence Myth</div>
+      <div class="divider"></div>
+      <span class="card-claim-tag">ادعا</span>
+      <p class="card-claim">در دو قرن اول اسلامی، ایران هیچ حیات فرهنگی و علمی نداشته و اسلام فرهنگ ایران را نابود کرد.</p>
+      <span class="card-critique-tag">نقد آکادمیک</span>
+      <p class="card-critique">نهضت‌های علمی در بطن جامعه ایرانی منجر به «عصر طلایی اسلام» شد که پیشرانان اصلی آن، دانشمندان ایرانی بودند.</p>
+    </div>
+
+    <div class="card reveal">
+      <span class="card-label">آناکرونیسم</span>
+      <div class="card-name">بهشت گم‌شده ساسانی</div>
+      <div class="card-en">Nationalist Anachronism</div>
+      <div class="divider"></div>
+      <span class="card-claim-tag">ادعا</span>
+      <p class="card-claim">ایران باستان یک جامعه سکولار و لیبرال بوده که با ورود اسلام از بین رفت.</p>
+      <span class="card-critique-tag">نقد آکادمیک</span>
+      <p class="card-critique">نظام ساسانی یک حکومت «دین‌پایه» (موبدشاهی) با تبعیض‌های شدید طبقاتی بود. تحمیل مفهوم «دولت-ملت سکولار مدرن» بر عصر ساسانی، یک خطای آناکرونیستی محض است.</p>
+    </div>
+
+    <!-- DECONSTRUCTION PARADIGM -->
+    <div class="card reveal">
+      <span class="card-label">هویت‌زدایی</span>
+      <div class="card-name">تشیع ساخته صفویه</div>
+      <div class="card-en">Invented Tradition</div>
+      <div class="divider"></div>
+      <span class="card-claim-tag">ادعا</span>
+      <p class="card-claim">تشیع توسط صفویه به عنوان ابزار سیاسی برای تقابل با عثمانی اختراع شد و ریشه‌ای در ایران ندارد.</p>
+      <span class="card-critique-tag">نقد آکادمیک</span>
+      <p class="card-critique">تشیع قرن‌ها پیش از صفویه در مراکزی چون قم، ری و طبرستان ریشه عمیق داشت. صفویه به یک «واقعیت موجود» رسمیت سیاسی بخشیدند، نه اینکه آن را اختراع کنند.</p>
+    </div>
+
+    <div class="card reveal">
+      <span class="card-label">هویت‌زدایی</span>
+      <div class="card-name">مناسک تزریقی</div>
+      <div class="card-en">State-Led Rituals</div>
+      <div class="divider"></div>
+      <span class="card-claim-tag">ادعا</span>
+      <p class="card-claim">مراسمات مذهبی ایرانیان اختراع حاکمان برای کنترل توده‌هاست؛ مردم عاملیت مستقلی نداشته‌اند.</p>
+      <span class="card-critique-tag">نقد آکادمیک</span>
+      <p class="card-critique">هیچ مهندسی اجتماعی نمی‌تواند ۱۴۰۰ سال دوام بیاورد مگر با نیازهای درونی مردم همسو باشد. مناسک مذهبی «نهادهای مدنی سنتی» بودند که همبستگی اجتماعی و هویت مقاومت تولید می‌کردند.</p>
+    </div>
+
+    <div class="card reveal">
+      <span class="card-label">هویت‌زدایی</span>
+      <div class="card-name">برساختگی مطلق فرهنگ</div>
+      <div class="card-en">Radical Social Constructivism</div>
+      <div class="divider"></div>
+      <span class="card-claim-tag">ادعا</span>
+      <p class="card-claim">فرهنگ ایران یک واقعیت نیست بلکه ابداع حاکمان و روشنفکران برای کنترل مردم است.</p>
+      <span class="card-critique-tag">نقد آکادمیک</span>
+      <p class="card-critique">فرهنگ یک واقعیت ارگانیک است که در تداوم زبانی، هنری و رفتاری مردم در هزاران سال، مستقل از قدرت‌های سیاسی، حیات داشته است.</p>
+    </div>
+
+    <!-- DISENCHANTMENT PARADIGM -->
+    <div class="card reveal">
+      <span class="card-label">دین‌زدایی</span>
+      <div class="card-name">عقلانیت = بی‌دینی</div>
+      <div class="card-en">Rationality Equation Fallacy</div>
+      <div class="divider"></div>
+      <span class="card-claim-tag">ادعا</span>
+      <p class="card-claim">دین‌داری نشانه جهل است و بی‌دینی نشانه عقلانیت. نسل امروز چون «عاقل‌تر» شده، دین‌دار نیست.</p>
+      <span class="card-critique-tag">نقد آکادمیک</span>
+      <p class="card-critique">«تقلیل‌گرایی معرفتی» محض. عقلانیت ابزاری مدرن تنها یک ساحت از عقل است. عقلانیت ایرانی-اسلامی، حکمت‌بنیان است؛ پیوند دانش با معنا. تقلیل اقیانوس عرفان حافظ و مولانا به «ترس» نابینایی فرهنگی است.</p>
+    </div>
+
+    <div class="card reveal">
+      <span class="card-label">دین‌زدایی</span>
+      <div class="card-name">ترس‌محوری ایمان</div>
+      <div class="card-en">Fear-Based Faith</div>
+      <div class="divider"></div>
+      <span class="card-claim-tag">ادعا</span>
+      <p class="card-claim">تنها انگیزه دین‌داری در تاریخ ایران «ترس از جهنم» بوده است.</p>
+      <span class="card-critique-tag">نقد آکادمیک</span>
+      <p class="card-critique">نادیده گرفتن اقیانوس عرفان ایرانی (مولانا، حافظ، صدرالمتألهین) که بر مدار «عشق و معرفت» می‌چرخد، نه ترس. این تقلیل، یک مغالطه نیت‌خوانی تاریخی است.</p>
+    </div>
+
+    <div class="card reveal">
+      <span class="card-label">دین‌زدایی</span>
+      <div class="card-name">جامعه منفعل</div>
+      <div class="card-en">The Passive Herd</div>
+      <div class="divider"></div>
+      <span class="card-claim-tag">ادعا</span>
+      <p class="card-claim">مذهب مردم ایران را مثل افیون منفعل کرده؛ کنشگری اجتماعی و پیشرفت در گرو ترک دین است.</p>
+      <span class="card-critique-tag">نقد آکادمیک</span>
+      <p class="card-critique">تحریف تاریخ. مذهب همواره موتور محرک قیام‌های عدالت‌خواهانه و نهضت‌های علمی بزرگ در تاریخ ایران بوده؛ از نهضت مشروطه تا انقلاب اسلامی.</p>
+    </div>
+
+    <!-- NEW LAYER FALLACIES -->
+    <div class="card reveal">
+      <span class="card-label">بیمارانگاری</span>
+      <div class="card-name">دین به مثابه بیماری</div>
+      <div class="card-en">Pathologization of Religion</div>
+      <div class="divider"></div>
+      <span class="card-claim-tag">ادعا</span>
+      <p class="card-claim">استفاده از واژگان روان‌پزشکی (هیستری، توهم، وسواس) برای توصیف مناسک مذهبی.</p>
+      <span class="card-critique-tag">نقد آکادمیک</span>
+      <p class="card-critique">این روش، به جای تحلیل از برچسب‌زنی بهره می‌برد. مطالعات فنومنولوژیک دین (الیاده، اتو) ثابت می‌کنند که تجربه دینی یک ساحت مستقل از تجربه بشری است.</p>
+    </div>
+
+    <div class="card reveal">
+      <span class="card-label">نفی تاریخ</span>
+      <div class="card-name">اکثریت خاموش سکولار</div>
+      <div class="card-en">Silent Secular Majority</div>
+      <div class="divider"></div>
+      <span class="card-claim-tag">ادعا</span>
+      <p class="card-claim">ادعا می‌شود مردم ایران در طول تاریخ قلباً سکولار بوده‌اند و مذهب صرفاً یک تحمیل خارجی بوده است.</p>
+      <span class="card-critique-tag">نقد آکادمیک</span>
+      <p class="card-critique">این ادعا بنیاد تاریخی ندارد و هدفش ایجاد شکاف میان مردم و هویت‌شان برای مشروعیت‌بخشی به پروژه‌های سکولارسازی رادیکال است.</p>
+    </div>
+
+    <div class="card reveal">
+      <span class="card-label">نفی تمدن</span>
+      <div class="card-name">بی‌معنایی تمدن ایرانی-اسلامی</div>
+      <div class="card-en">Civilization Denial</div>
+      <div class="divider"></div>
+      <span class="card-claim-tag">ادعا</span>
+      <p class="card-claim">«تمدن ایرانی-اسلامی» یک عبارت توخالی است؛ این دو هیچ‌گاه واقعاً ترکیب نشده‌اند.</p>
+      <span class="card-critique-tag">نقد آکادمیک</span>
+      <p class="card-critique">معماری، شعر، فلسفه و علم ایرانی-اسلامی از ابن‌سینا تا حافظ، از مسجد جامع اصفهان تا شاهنامه، شواهد انکارناپذیر این ترکیب خلاقانه هستند.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 2: STRATEGY -->
+<section id="strategy" class="strategy-section">
+  <span class="section-num reveal">۰۲ — تحلیل استراتژیک</span>
+  <h2 class="section-title reveal">اهداف غایی:<br>چرا این سفسطه‌ها ساخته می‌شوند؟</h2>
+  <div class="sep reveal"></div>
+  <p class="section-intro reveal" style="color: var(--smoke);">درک اهداف نهایی جریان‌های دین‌هراس، رمزگشایی از الگوهای تکرارشونده رسانه‌ای است.</p>
+
+  <ul class="strategy-list">
+    <li class="strategy-item reveal">
+      <h3>آنومی اجتماعی</h3>
+      <p>با فرو ریختن ستون‌های فرهنگ و مذهب، جامعه دچار بی‌هنجاری شده و قدرت دفاعی خود را در برابر تهاجمات نرم از دست می‌دهد.</p>
+    </li>
+    <li class="strategy-item reveal">
+      <h3>اتمیزه کردن جامعه</h3>
+      <p>تبدیل «جامعه منسجم مذهبی-ملی» به «افراد تنهای مصرف‌کننده» که هیچ آرمان جمعی ندارند و به آسانی تحت تأثیر رسانه‌های خارجی قرار می‌گیرند.</p>
+    </li>
+    <li class="strategy-item reveal">
+      <h3>سلب حافظه تاریخی</h3>
+      <p>انسانی که تاریخش را وهم و دینش را ترس بداند، به راحتی در پروژه‌های مهندسی اجتماعی جدید ادغام می‌شود.</p>
+    </li>
+    <li class="strategy-item reveal">
+      <h3>بحران هویت چهل‌تکه</h3>
+      <p>بریدن از ریشه‌های تاریخی و دینی بدون داشتن جایگزین منسجم، منجر به شکل‌گیری هویتی پراکنده و آسیب‌پذیر می‌شود.</p>
+    </li>
+    <li class="strategy-item reveal">
+      <h3>سلب اعتماد به نفس تمدنی</h3>
+      <p>با القای اینکه «تاریخ شما وهم است» و «دین شما ترس است»، قدرت ایستادگی تمدنی ایران را از بین می‌برند تا پذیرش هژمونی فرهنگی غرب تسهیل شود.</p>
+    </li>
+    <li class="strategy-item reveal">
+      <h3>ذات‌انگاری منفی</h3>
+      <p>ادعا که فرهنگ ایران ذاتاً «عقب‌مانده» است و تا این فرهنگ وجود دارد، پیشرفت ناممکن است؛ توهینی که به جای تحلیل از برچسب‌زنی بهره می‌برد.</p>
+    </li>
+  </ul>
+</section>
+
+<!-- SECTION 3: PHILOSOPHY -->
+<section id="philosophy" class="philosophy-section">
+  <span class="section-num reveal">۰۳ — چارچوب فلسفی</span>
+  <h2 class="section-title reveal">نقد معرفت‌شناختی:<br>عقلانیت چیست؟</h2>
+  <div class="sep reveal"></div>
+  <p class="section-intro reveal">فراتر از جدل، این بخش ابزارهای آکادمیک برای نقد بنیادین «سکولاریسم = عقلانیت» را ارائه می‌دهد.</p>
+
+  <div class="philosopher-block">
+    <div class="phil-item reveal">
+      <span class="phil-concept">معرفت‌شناسی — ماکس وبر / چارلز تیلور</span>
+      <div class="phil-en">Disenchantment & The Buffered Self</div>
+      <div class="phil-title">خودبسندگی عقل ابزاری</div>
+      <p class="phil-text">رسانه‌های دین‌هراس عقلانیت را با «عقل ابزاری» یکی می‌گیرند. چارلز تیلور در «عصر سکولار» استدلال می‌کند که سکولاریسم لزوماً «رشد عقل» نیست، بلکه انسان مدرن در «خودِ نفوذناپذیر» (Buffered Self) محبوس شده که معنا را از دست داده است.</p>
+    </div>
+
+    <div class="phil-item reveal">
+      <span class="phil-concept">جامعه‌شناسی — هابرماس / الیاده</span>
+      <div class="phil-en">Lebenswelt & Sacred Cosmos</div>
+      <div class="phil-title">دین به مثابه زیست‌جهان</div>
+      <p class="phil-text">دین در تاریخ ایران صرفاً «مجموعه دستورالعمل» نبوده، بلکه «بستر معنابخش» زندگی اجتماعی بوده است. تقلیل ایمان به «ترس»، یک تقلیل‌گرایی ناشیانه است که عقلانیت «حکمت‌بنیان» ایرانی-اسلامی را نادیده می‌گیرد.</p>
+    </div>
+
+    <div class="phil-item reveal">
+      <span class="phil-concept">فلسفه تاریخ — گادامر</span>
+      <div class="phil-en">Tradition as Pre-Understanding</div>
+      <div class="phil-title">سنت به مثابه پیش‌شرط فهم</div>
+      <p class="phil-text">گادامر در «حقیقت و روش» توضیح می‌دهد که «سنت» پیش‌شرط فهم است، نه مانع آن. کسی که مدعی است با بریدن از سنت «عاقل‌تر» شده، در واقع نسبت به پیش‌فرض‌های خود ناآگاه‌تر شده است.</p>
+    </div>
+
+    <div class="phil-item reveal">
+      <span class="phil-concept">تفکر ایرانی — هانری کربن</span>
+      <div class="phil-en">Mundus Imaginalis / World of Image</div>
+      <div class="phil-title">عالم مثال و عقلانیت حکمت‌بنیان</div>
+      <p class="phil-text">کربن نشان داد که اسلام ایرانی، اسلامِ جمال و حکمت است. عقلانیت در سنت ایرانی-اسلامی، میان فیزیک و متافیزیک پیوند برقرار می‌کند. گسست از آن، گسست از عمق تاریخی تفکر در این سرزمین است.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: GLOSSARY -->
+<section id="glossary">
+  <span class="section-num reveal">۰۴ — واژگان کلیدی</span>
+  <h2 class="section-title reveal">ابزارهای مفهومی<br>برای گفتگوی آگاهانه</h2>
+  <div class="sep reveal"></div>
+
+  <div class="glossary-grid">
+    <div class="gloss-item reveal">
+      <div class="gloss-fa">تقلیل‌گرایی معرفتی</div>
+      <div class="gloss-en">Epistemic Reductionism</div>
+      <p class="gloss-def">وقتی کل ساحت ایمان به یک انگیزه ساده مثل «ترس» تقلیل داده می‌شود.</p>
+    </div>
+    <div class="gloss-item reveal">
+      <div class="gloss-fa">عقلانیت ابزاری</div>
+      <div class="gloss-en">Instrumental Rationality</div>
+      <p class="gloss-def">عقلانیتی که فقط به نفع شخصی و محاسبات مادی فکر می‌کند و از معنا تهی است.</p>
+    </div>
+    <div class="gloss-item reveal">
+      <div class="gloss-fa">بحران معنا</div>
+      <div class="gloss-en">Crisis of Meaning</div>
+      <p class="gloss-def">وضعیتی که در آن حذف دین منجر به پوچی شده، نه رشد عقل؛ بن‌بست مدرنیته.</p>
+    </div>
+    <div class="gloss-item reveal">
+      <div class="gloss-fa">هویت چهل‌تکه</div>
+      <div class="gloss-en">Fragmented Identity</div>
+      <p class="gloss-def">نتیجه بریدن از ریشه‌های تاریخی و دینی بدون داشتن جایگزین منسجم.</p>
+    </div>
+    <div class="gloss-item reveal">
+      <div class="gloss-fa">پدیدارشناسی امر قدسی</div>
+      <div class="gloss-en">Phenomenology of the Sacred</div>
+      <p class="gloss-def">بررسی دین از درونِ تجربه مومن، نه به عنوان یک سوژه آزمایشگاهی از بیرون.</p>
+    </div>
+    <div class="gloss-item reveal">
+      <div class="gloss-fa">مغالطه تبارشناختی</div>
+      <div class="gloss-en">Genetic Fallacy</div>
+      <p class="gloss-def">رد یا تأیید یک باور صرفاً بر اساس منشأ آن، نه ارزش ذاتی‌اش.</p>
+    </div>
+    <div class="gloss-item reveal">
+      <div class="gloss-fa">آنومی اجتماعی</div>
+      <div class="gloss-en">Social Anomie</div>
+      <p class="gloss-def">بی‌هنجاری ناشی از فروپاشی ستون‌های فرهنگی و دینی جامعه.</p>
+    </div>
+    <div class="gloss-item reveal">
+      <div class="gloss-fa">آناکرونیسم</div>
+      <div class="gloss-en">Anachronism</div>
+      <p class="gloss-def">تحمیل مفاهیم دوره‌ای بر دوره‌ای دیگر؛ مثل اعمال «سکولاریسم مدرن» بر ایران باستان.</p>
+    </div>
+    <div class="gloss-item reveal">
+      <div class="gloss-fa">زیست‌جهان</div>
+      <div class="gloss-en">Lebenswelt</div>
+      <p class="gloss-def">بستر معنایی و تجربی مشترکی که هر فرهنگ در آن زندگی، تفکر و احساس می‌کند.</p>
+    </div>
+    <div class="gloss-item reveal">
+      <div class="gloss-fa">افسون‌زدایی</div>
+      <div class="gloss-en">Disenchantment (Weber)</div>
+      <p class="gloss-def">فرآیند کنار گذاشتن معنا و تقدس از جهان در اثر عقل ابزاری مدرن.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: QUOTES -->
+<section id="quotes" class="quotes-section">
+  <span class="section-num reveal" style="color: var(--gold-light);">۰۵ — نقل‌قول‌های راهنما</span>
+  <h2 class="section-title reveal">صداهایی که می‌ایستند</h2>
+  <div class="sep reveal"></div>
+
+  <div class="quotes-grid">
+    <div class="quote-block reveal">
+      <blockquote>انسان بدون امر قدسی، انسانی است که در زمان خطی و بی‌معنا زندانی شده است.</blockquote>
+      <cite>میرچا الیاده — تاریخ ادیان</cite>
+    </div>
+    <div class="quote-block reveal">
+      <blockquote>اسلام ایرانی، اسلامِ جمال و حکمت است؛ گسست از آن، گسست از عمق تاریخی تفکر در این سرزمین است.</blockquote>
+      <cite>هانری کربن — اسلام ایرانی</cite>
+    </div>
+    <div class="quote-block reveal">
+      <blockquote>سنت پیش‌شرط فهم است نه مانع آن. کسی که از آن می‌گریزد، نسبت به پیش‌فرض‌های خود ناآگاه‌تر می‌شود.</blockquote>
+      <cite>هانس-گئورگ گادامر — حقیقت و روش</cite>
+    </div>
+  </div>
+</section>
+
+<!-- FINALE: MANIFESTO -->
+<section id="finale" class="manifesto-finale">
+  <div class="manifesto-text">
+    <span class="section-num reveal" style="color: var(--gold);">۰۶ — نتیجه‌گیری تمدنی</span>
+    <h2 class="reveal">ایران و اسلام:<br>دو بال یک <em>پرواز تمدنی</em></h2>
+    <p class="reveal">هویت ایرانی بدون اسلام، کالبدی بی‌روح و الینه‌شده است. اسلام برای ایران نه یک «تحمیل»، بلکه یک «بازآفرینی خلاقانه» بود که منجر به ظهور اسلام ایرانی شد؛ اسلامی که در هنر، معماری، فلسفه و اخلاق اجتماعی ما تبلور یافته است.</p>
+    <p class="reveal">کسی که مدعی است با حذف دین «عاقل‌تر» شده، در واقع نسبت به ریشه‌های وجودی خود ناآگاه‌تر شده است. عقلانیت واقعی در «تداوم تمدنی» و «گفتگوی سنت و مدرنیته» شکل می‌گیرد، نه در تخریب حافظه تاریخی به سود وهم‌های سکولار.</p>
+    <div class="final-statement reveal">
+      حقیقت این است: ایران و اسلام دو بال یک پرواز تمدنی‌اند که جدا کردن آن‌ها، سقوط به ورطه‌ی پوچی و بی‌هویتی است.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>هویت — دایره‌المعارف نقد رسانه‌ای</span>
+  <span>تحریف تاریخ ایران</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, (entry.target.dataset.delay || 0) * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.dataset.delay = i % 6;
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
